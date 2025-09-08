@@ -1,0 +1,26 @@
+# UI設計（概要）
+
+## ビュー
+
+- Dashboard: 現在フェーズ、進行度、ジョブログサマリ、緊急停止（REQ-26）。
+- Order Preview: `docs/order/*.md` の最新/履歴、差分表示（REQ-26）。
+- Terminal Launcher: ワークツリー直下で起動（REQ-18）。
+- Logs: NDJSONの検索/絞込/マスキング確認（REQ-30）。
+
+## コンポーネント
+
+- PhaseHeader: フェーズ名と状態（Idle/Running/Waiting/Error）。
+- ActionBar: 完了/中断/スキップ/再試行ボタン（権限に応じて活性化）。
+- MarkdownPane: Chromium WebView（Electron等） + markdown-it。
+- DiffPane: 最新order vs 直前order の差分。
+
+## インタラクション
+
+- 「完了」押下でガード付き確認 → Orchestratorへ通知（REQ-08/19）。
+- エラー時は詳細＋再試行/スキップを提示（REQ-25）。
+- フェーズ遷移時にトースト通知、ジョブIDを常時表示（REQ-30）。
+
+## アクセシビリティ/国際化
+
+- ショートカット: Enter=完了、Esc=中断、F5=再試行。
+- 日本語UIを既定、英語リソースは将来対応。
