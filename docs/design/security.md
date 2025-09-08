@@ -8,6 +8,8 @@
 - 引数バリデーション
   - パスはリポジトリ配下のみ（正規化して検証）
   - ブランチ名/タグ名の禁止文字を除去（REQ-27）
+  - ラベル名は許可パターンに限定（例: `^(kind|area|status)\/[-a-z0-9]+$`）。色は `^[0-9a-fA-F]{6}$`。
+  - ラベル作成は冪等（既存の場合は成功扱い、必要に応じてeditにフォールバック）
 - 権限管理（REQ-24）
   - 資格情報: OSの資格情報ストア（Windows Credential Manager / libsecret(GNOME Keyring) / pass 等）を参照、config.jsonはキー名のみ
   - スコープ最小化: repo, read:org
@@ -41,6 +43,12 @@ gh:
 - `gh pr create [-t <title>] [-b <body>] [-B main] [-H <branch>]`
 - `gh pr merge <number> --merge`（保護ブランチポリシーに従う）
 
+ラベル管理（安全サブセット）:
+- `gh label list`
+- `gh label create <name> [--color <hex>] [--description <text>]`
+- `gh label edit <name> [--color <hex>] [--name <newName>] [--description <text>]`（必要時のみ、管理者権限）
+  注: `gh label delete` は破壊的操作のため既定で禁止（人手オペのみ可）
+
 端末ランチャー（設定依存）:
 - wezterm: `wezterm start --cwd {path}`
 - gnome-terminal: `gnome-terminal --working-directory={path}`
@@ -55,3 +63,4 @@ gh:
 - 絶対パスや親ディレクトリ参照（`..`）を含む操作
 - `git reset --hard`, `git push --force` 等の破壊的操作
 - 任意のネットワークコマンド/スクリプトダウンロード実行
+ - `gh label delete`（自動処理では禁止。必要時は人手確認の上で実施）
