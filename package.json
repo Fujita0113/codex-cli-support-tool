@@ -1,0 +1,14 @@
+{
+  "name": "codex-cli-support-tool",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Support tool workspace for Codex CLI (Electron + TS minimal workspace)",
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "test": "pnpm -C apps/desktop test && pnpm -C apps/runtime test",
+    "lint": "pnpm -C apps/desktop lint && pnpm -C apps/runtime lint",
+    "build": "pnpm -C apps/desktop build && pnpm -C apps/runtime build",
+    "format": "pnpm -C apps/desktop format",
+    "typecheck": "pnpm -C apps/desktop typecheck && pnpm -C apps/runtime typecheck"
+  }
+}

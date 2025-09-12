@@ -1,0 +1,14 @@
+# Worktrees / logs / caches
+.wt/
+.logs/
+.pnpm-store/
+node_modules/
+dist/
+
+# Python venv
+.venv/
+
+# OS/editor noise
+.DS_Store
+*.log
+*.ndjson

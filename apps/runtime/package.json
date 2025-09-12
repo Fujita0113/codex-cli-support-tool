@@ -1,0 +1,22 @@
+{
+	"name": "runtime",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "Runtime utilities: command gateway with policy and NDJSON audit logger",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"typecheck": "tsc -p tsconfig.json --noEmit",
+		"test": "vitest run",
+		"lint": "biome check src",
+		"format": "biome format --write src tsconfig.json package.json vitest.config.ts"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.8.3",
+		"@types/node": "^20.11.30",
+		"typescript": "^5.4.5",
+		"vitest": "^1.6.0"
+	}
+}

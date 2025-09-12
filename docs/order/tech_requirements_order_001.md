@@ -3,6 +3,10 @@
 対象: Windows 11 + WSL2 (Ubuntu 22.04) を既定、ネイティブLinuxは読み替えて実施。
 目的: tech_requirements.md の要件を満たす最小環境を整える。
 
+注記（この文書のスコープ）:
+- 本ドキュメントには「ユーザーの介入が不可欠な最小限の操作（例: sudoパスワード入力やGUI操作）」のみを記載します。
+- 自動実行可能な作業はツールが実施済みのため記載しません。必要に応じて「自動実行済み」と注記します。
+
 ---
 
 ## この手順のDoD（先に実行）
@@ -92,13 +96,24 @@ gh auth login -s 'repo,read:org' -w
 
 ---
 
-## 3. Node.js 20.x + pnpm 9 の導入（必要な場合のみ）
-（推奨）NodeSource で Node 20 LTS を導入:
+## 3. Node.js 20.x + pnpm 9 の導入（必要な場合のみ・手動）
+この手順は`sudo`を使用します。Codexは自動実行しません（セキュリティ方針により特権操作はdocs/orderに分離）。
+
+（推奨）署名付きレポジトリを追加してNode 20 LTSを導入（pipe-to-shell禁止）:
 ```bash
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt-get install -y nodejs
+# 1) NodeSource GPGキーをキーリングへ登録（署名検証用）
+curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
+  | sudo gpg --dearmor -o /usr/share/keyrings/nodesource.gpg
+
+# 2) ソースリストを追加（signed-by指定）
+echo "deb [signed-by=/usr/share/keyrings/nodesource.gpg] https://deb.nodesource.com/node_20.x nodistro main" \
+  | sudo tee /etc/apt/sources.list.d/nodesource.list > /dev/null
+
+# 3) インストール
+sudo apt update && sudo apt install -y nodejs
 ```
-corepack/pnpm を有効化:
+
+corepack/pnpm を有効化（こちらは非特権でOK）:
 ```bash
 corepack enable
 corepack prepare pnpm@9 --activate
